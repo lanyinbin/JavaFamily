@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaFamily 博客 - 最近更新汇总</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
+    <style>
+        :root {
+            --primary: #1a73e8;
+            --primary-light: #e8f0fe;
+            --text: #202124;
+            --text-secondary: #5f6368;
+            --border: #dadce0;
+            --bg: #fff;
+            --bg-secondary: #f8f9fa;
+            --code-bg: #f6f8fa;
+            --toc-width: 260px;
+            --header-height: 64px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans SC", sans-serif;
+            color: var(--text);
+            background: var(--bg-secondary);
+            line-height: 1.8;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--header-height);
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            z-index: 100;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+
+        .header-logo {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .header-logo span {
+            color: var(--text);
+        }
+
+        .header-nav {
+            margin-left: auto;
+            display: flex;
+            gap: 20px;
+        }
+
+        .header-nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .header-nav a:hover {
+            color: var(--primary);
+        }
+
+        /* Layout */
+        .layout {
+            display: flex;
+            max-width: 1200px;
+            margin: calc(var(--header-height) + 24px) auto 24px;
+            padding: 0 24px;
+            gap: 24px;
+        }
+
+        /* Table of Contents */
+        .toc-container {
+            position: sticky;
+            top: calc(var(--header-height) + 24px);
+            width: var(--toc-width);
+            min-width: var(--toc-width);
+            max-height: calc(100vh - var(--header-height) - 48px);
+            overflow-y: auto;
+            background: var(--bg);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            padding: 20px;
+            align-self: flex-start;
+        }
+
+        .toc-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .toc-list {
+            list-style: none;
+        }
+
+        .toc-list li {
+            margin-bottom: 2px;
+        }
+
+        .toc-list a {
+            display: block;
+            padding: 4px 8px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 13px;
+            border-radius: 6px;
+            transition: all 0.2s;
+            line-height: 1.5;
+        }
+
+        .toc-list a:hover {
+            color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .toc-list a.active {
+            color: var(--primary);
+            background: var(--primary-light);
+            font-weight: 500;
+        }
+
+        .toc-list .toc-h3 {
+            padding-left: 20px;
+            font-size: 12px;
+        }
+
+        /* Main content */
+        .content {
+            flex: 1;
+            min-width: 0;
+            background: var(--bg);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            padding: 40px 48px;
+        }
+
+        /* Markdown rendered content styles */
+        .content h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text);
+            line-height: 1.3;
+        }
+
+        .content .post-meta {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 32px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .content h2 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-top: 40px;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .content h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-top: 32px;
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+
+        .content h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 24px;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        .content p {
+            margin-bottom: 16px;
+            color: var(--text);
+        }
+
+        .content a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .content a:hover {
+            text-decoration: underline;
+        }
+
+        .content ul, .content ol {
+            margin-bottom: 16px;
+            padding-left: 24px;
+        }
+
+        .content li {
+            margin-bottom: 6px;
+        }
+
+        .content blockquote {
+            border-left: 4px solid var(--primary);
+            padding: 12px 20px;
+            margin: 16px 0;
+            background: var(--primary-light);
+            border-radius: 0 8px 8px 0;
+            color: var(--text-secondary);
+        }
+
+        .content blockquote p {
+            margin-bottom: 0;
+        }
+
+        .content code {
+            background: var(--code-bg);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            color: #d63384;
+        }
+
+        .content pre {
+            background: var(--code-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px 20px;
+            overflow-x: auto;
+            margin-bottom: 16px;
+            position: relative;
+        }
+
+        .content pre code {
+            background: none;
+            padding: 0;
+            color: var(--text);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .content pre .copy-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            padding: 4px 10px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            color: var(--text-secondary);
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .content pre:hover .copy-btn {
+            opacity: 1;
+        }
+
+        .content pre .copy-btn:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 16px;
+            font-size: 14px;
+        }
+
+        .content table th,
+        .content table td {
+            border: 1px solid var(--border);
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        .content table th {
+            background: var(--bg-secondary);
+            font-weight: 600;
+        }
+
+        .content table tr:hover {
+            background: var(--bg-secondary);
+        }
+
+        .content img {
+            max-width: 100%;
+            border-radius: 8px;
+            margin: 16px 0;
+        }
+
+        .content hr {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 32px 0;
+        }
+
+        /* Tag badges */
+        .tag {
+            display: inline-block;
+            padding: 2px 10px;
+            background: var(--primary-light);
+            color: var(--primary);
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+            margin-right: 6px;
+            margin-bottom: 4px;
+        }
+
+        /* Scrollbar */
+        .toc-container::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .toc-container::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .toc-container::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 2px;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .toc-container {
+                display: none;
+            }
+
+            .layout {
+                padding: 0 16px;
+            }
+
+            .content {
+                padding: 24px;
+            }
+
+            .content h1 {
+                font-size: 24px;
+            }
+
+            .content h2 {
+                font-size: 20px;
+            }
+        }
+
+        /* Mobile TOC toggle */
+        .toc-toggle {
+            display: none;
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            z-index: 99;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media (max-width: 900px) {
+            .toc-toggle {
+                display: flex;
+            }
+        }
+
+        .toc-mobile-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.4);
+            z-index: 200;
+        }
+
+        .toc-mobile-overlay.show {
+            display: block;
+        }
+
+        .toc-mobile-overlay .toc-mobile-panel {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            max-height: 60vh;
+            background: var(--bg);
+            border-radius: 16px 16px 0 0;
+            padding: 24px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <a href="https://github.com/lanyinbin/JavaFamily" class="header-logo">Java<span>Family</span></a>
+        <nav class="header-nav">
+            <a href="https://github.com/lanyinbin/JavaFamily">GitHub</a>
+            <a href="https://github.com/lanyinbin/JavaFamily/blob/master/README.md">目录</a>
+        </nav>
+    </header>
+
+    <!-- Layout -->
+    <div class="layout">
+        <!-- TOC Sidebar -->
+        <aside class="toc-container" id="toc">
+            <div class="toc-title">目录 / Table of Contents</div>
+            <ul class="toc-list" id="toc-list">
+                <!-- Generated by JS -->
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content" id="content">
+            <!-- Rendered by JS from markdown below -->
+        </main>
+    </div>
+
+    <!-- Mobile TOC toggle -->
+    <button class="toc-toggle" id="toc-toggle" title="Table of Contents">☰</button>
+    <div class="toc-mobile-overlay" id="toc-overlay">
+        <div class="toc-mobile-panel" id="toc-mobile-panel">
+            <div class="toc-title">目录 / Table of Contents</div>
+            <ul class="toc-list" id="toc-list-mobile"></ul>
+        </div>
+    </div>
+
+    <!-- Markdown source (rendered client-side) -->
+    <script id="markdown-source" type="text/markdown">
+# JavaFamily 最近更新汇总
+
+<div class="post-meta">
+    📅 发布日期：2024年6月 &nbsp;|&nbsp; ✍️ 作者：JavaFamily Contributors &nbsp;|&nbsp;
+    <span class="tag">Java</span>
+    <span class="tag">面试</span>
+    <span class="tag">更新日志</span>
+    <span class="tag">学习指南</span>
+</div>
+
+## 概述
+
+[JavaFamily](https://github.com/lanyinbin/JavaFamily) 是一份涵盖大部分 Java 程序员所需要掌握的核心知识的学习指南与面试宝典。最近我们对仓库进行了多次重要更新，包括**目录结构重组**、**新增文章链接**以及**招聘信息更新**。本文对这些变更做一个完整汇总。
+
+> 本博文所引用的内容均来自 README.md 的最近提交记录中的 URL 变更，帮助读者快速了解新增和调整的知识点。
+
+---
+
+## 目录结构重组
+
+最近的更新对 README 的整体目录做了大规模重组，将原本扁平的列表改为**层级化结构**，使得各知识领域更加清晰：
+
+### 新增顶级分类
+
+- **学习路线** — 新增独立板块，包含后端技术学习路径、秒杀系统设计系列等
+- **Java 基础知识** — 从原来混排在一起的列表中拆分出来，形成独立小节
+- **计算机操作系统与 Linux** — 大量文章重新归类到此处
+- **计算机网络** — 独立分出 HTTP 和 TCP/IP 两个子分类
+
+### 集合框架细化
+
+集合框架部分从原来的扁平列表改为按数据结构分组：
+
+```
+集合框架
+├── HashMap
+│   ├── HashMap 基础
+│   ├── 为什么线程不安全？
+│   └── 默认容量的选择
+├── ConcurrentHashMap
+│   ├── ConcurrentHashMap & Hashtable
+│   └── 底层原理
+├── ArrayList
+│   ├── ArrayList 基础
+│   └── 源码解析
+└── Vector
+    └── 同步容器线程安全性
+```
+
+---
+
+## 新增文章链接
+
+### 设计模式（7种全新补充）
+
+原来只有单例模式和策略模式的介绍，现在补充到了 **9 个设计模式**相关链接：
+
+| 设计模式 | 链接 | 状态 |
+|---------|------|------|
+| 单例模式 | [查看文章](https://mp.weixin.qq.com/s/dW0L-PoBeTFHhD29HJO0BQ) | 已有 |
+| 工厂模式 | [查看文章](https://mp.weixin.qq.com/s/j42vn-A_rdWZP3aixXB8Ag) | 🆕 新增 |
+| 流程引擎 | [查看文章](https://mp.weixin.qq.com/s/b8xa3o4fKDme2438oJTakw) | 🆕 新增 |
+| 建造者模式 | [查看文章](https://mp.weixin.qq.com/s/h7iEyxgN34FPn191S8qUpA) | 🆕 新增 |
+| 原型模式 | [查看文章](https://mp.weixin.qq.com/s/fORmbucHuPVMS2z3q-mV3A) | 🆕 新增 |
+| 责任链模式 | [查看文章](https://mp.weixin.qq.com/s/l9EdvpAMukIDOgaN7x3b4w) | 🆕 新增 |
+| 观察者模式 | [查看文章](https://mp.weixin.qq.com/s/_hVGgJxefoVXFHFNXC-U6A) | 🆕 新增 |
+| 策略模式 | [查看文章](https://mp.weixin.qq.com/s/AFbt7VJMASenD2S8KbPKJQ) | 🆕 新增 |
+| 策略模式 2.0 | [查看文章](https://mp.weixin.qq.com/s/HOnQf-S-w6A19tGnoIXBrg) | 已有（链接保留） |
+
+### 操作系统与 Linux
+
+新增多篇操作系统相关文章：
+
+- [浏览器的秘密藏在这31张图里](https://mp.weixin.qq.com/s/11MRrxmiyZybTUbjRDRubQ)
+- [Linux 内核 vs Windows 内核](https://mp.weixin.qq.com/s/7iQ5jO_qfYbwKdM21qywYg)
+- [原来 8 张图，就能学废 Reactor 和 Proactor](https://mp.weixin.qq.com/s/px6-YnPEUCEqYIp_YHhDzg)
+- [迄今为止把同步/异步/阻塞/非阻塞/BIO/NIO/AIO讲的这么清楚的好文章](https://mp.weixin.qq.com/s/EVequWGVMWV5Ki2llFzdHg)
+
+### 计算机网络
+
+HTTP 与 TCP/IP 类目拆分后，新增：
+
+- [什么是单点登录(SSO)](https://mp.weixin.qq.com/s/drPVkRbCsDIlX6Ls2pDmqA)
+- [全网最透彻HTTPS（面试常问）](https://mp.weixin.qq.com/s/21JaXwdfSjItj5SgOwhapg)
+
+### JVM 性能调优
+
+新增 CPU 飙高排查相关文章：
+
+- [CPU飙高排查](https://mp.weixin.qq.com/s/nWghy4McYx6Ix3QPSLSmkQ) — 补充了线上 CPU 问题定位的实战指南
+
+### Java 新特性与基础
+
+- [双亲委派原则](https://mp.weixin.qq.com/s/6nJ-6cDLW6TfysWV5ZB3Iw)
+- [Java 16 新特征，真香！](https://mp.weixin.qq.com/s/-NQoKpBTXwGUxd2hUbCU2Q)
+
+### 数据结构与算法
+
+- [动态规划](https://mp.weixin.qq.com/s/1dG8Dk7nZeIGHQ0Hp8gq7Q) — 从空白占位变为实际链接
+- [红黑树【图解】](https://mp.weixin.qq.com/s/sPIE54UmvNgINZIATQKyew) — 新增图解版本
+
+### Redis
+
+- [Redis分布式锁(全)](https://mp.weixin.qq.com/s/RnSokJxYxYDeenOP_JE3fQ) — 整合版分布式锁文章
+
+### 并发编程
+
+- [StampedLock](https://mp.weixin.qq.com/s/gjfeayR36vDAr3FAVd4w4g) — 新增 Java 并发工具类
+
+---
+
+## 代码示例
+
+以下是一个简单的 Java 单例模式实现示例，对应新增的设计模式系列：
+
+```java
+/**
+ * 双重检查锁定的单例模式
+ * 线程安全且支持懒加载
+ */
+public class Singleton {
+    // volatile 保证可见性和禁止指令重排
+    private static volatile Singleton instance;
+
+    private Singleton() {
+        // 防止反射攻击
+        if (instance != null) {
+            throw new RuntimeException("不允许通过反射创建实例");
+        }
+    }
+
+    public static Singleton getInstance() {
+        if (instance == null) {                 // 第一次检查
+            synchronized (Singleton.class) {
+                if (instance == null) {         // 第二次检查
+                    instance = new Singleton();
+                }
+            }
+        }
+        return instance;
+    }
+}
+```
+
+观察者模式的核心实现：
+
+```java
+import java.util.ArrayList;
+import java.util.List;
+
+// 观察者接口
+interface Observer {
+    void update(String event, Object data);
+}
+
+// 被观察者（主题）
+class EventBus {
+    private final List<Observer> observers = new ArrayList<>();
+
+    public void subscribe(Observer observer) {
+        observers.add(observer);
+    }
+
+    public void unsubscribe(Observer observer) {
+        observers.remove(observer);
+    }
+
+    public void publish(String event, Object data) {
+        for (Observer observer : observers) {
+            observer.update(event, data);
+        }
+    }
+}
+
+// 具体观察者
+class Logger implements Observer {
+    @Override
+    public void update(String event, Object data) {
+        System.out.printf("[LOG] Event: %s, Data: %s%n", event, data);
+    }
+}
+```
+
+一个 Redis 分布式锁的伪代码示例：
+
+```java
+public class RedisDistributedLock {
+
+    private final RedisTemplate<String, String> redisTemplate;
+    private static final long DEFAULT_EXPIRE = 30_000; // 30秒
+
+    /**
+     * 尝试获取分布式锁
+     * @param lockKey  锁的 key
+     * @param requestId 请求标识（用于释放锁时验证）
+     * @return 是否获取成功
+     */
+    public boolean tryLock(String lockKey, String requestId) {
+        Boolean result = redisTemplate.opsForValue()
+            .setIfAbsent(lockKey, requestId, DEFAULT_EXPIRE, TimeUnit.MILLISECONDS);
+        return Boolean.TRUE.equals(result);
+    }
+
+    /**
+     * 释放分布式锁（Lua 脚本保证原子性）
+     */
+    public boolean releaseLock(String lockKey, String requestId) {
+        String script =
+            "if redis.call('get', KEYS[1]) == ARGV[1] then " +
+            "  return redis.call('del', KEYS[1]) " +
+            "else " +
+            "  return 0 " +
+            "end";
+        Long result = redisTemplate.execute(
+            new DefaultRedisScript<>(script, Long.class),
+            List.of(lockKey),
+            requestId
+        );
+        return Long.valueOf(1L).equals(result);
+    }
+}
+```
+
+---
+
+## 职场与招聘信息更新
+
+招聘板块也进行了更新：
+
+- **蘑菇街大数据研发** 岗位信息已替换为 **阿里校招学长内推**（联系邮箱：ao_bing@foxmail.com）
+- **涂鸦智慧商业** — 新增前端团队招聘，技术栈以 React 为主，也欢迎 Vue 经验的同学
+- 原有的 **支付宝网商银行**、**天猫国际**、**阿里国际化电商** 等招聘信息保留
+
+---
+
+## 人物与生活新增
+
+- [俞敏洪](https://mp.weixin.qq.com/s/Udd3B4L-94hH9ggEtOcJAw) — 新增人物专栏
+- [远方是门票机酒，前方是山川大海](https://mp.weixin.qq.com/s/RasTw7_XpxZoDP5k2bpz0w)
+- [门户前浪退市，从此只做"新浪"](https://mp.weixin.qq.com/s/lt_RxXC_OAl7aezCkmSyyg)
+- [再见，三歪](https://mp.weixin.qq.com/s/7t2-L7ZYAYXrp0CTbYpAUg) — 职场经历新增
+- [程序员只能吃青春饭？30岁后出路在何方？](https://mp.weixin.qq.com/s/MvA12XM_ZzOG_7ygTmzIfA)
+- [学历对程序员重要么？](https://mp.weixin.qq.com/s/HafYjNNoBwuau-MI6W8EnQ)
+- [有哪些事情是你成为程序员之后才知道的？](https://mp.weixin.qq.com/s/UIbINxc-lEktnXLJhLceZQ)
+
+---
+
+## 如何使用本仓库
+
+如果你刚接触 JavaFamily，以下是推荐的阅读路线：
+
+1. **先看学习路线** — 了解后端技术全景图
+2. **按分类深入** — 选择你薄弱的领域（如 JVM、并发、Redis）逐一学习
+3. **配合面试真题** — 结合面经部分进行模拟面试
+4. **善用 Ctrl+F** — README 内容丰富，搜索是最快的导航方式
+
+```bash
+# 克隆仓库到本地
+git clone https://github.com/lanyinbin/JavaFamily.git
+
+# 浏览离线文档
+cd JavaFamily/docs
+ls -la
+
+# 目录结构
+# docs/
+# ├── basics/     # 基础知识
+# ├── redis/      # Redis 相关
+# ├── mq/         # 消息队列
+# ├── coderLife/  # 程序人生
+# ├── creative/   # 创意内容
+# └── idea/       # 工具与资源
+```
+
+---
+
+## 总结
+
+本次更新是 JavaFamily 仓库有史以来最大的一次结构调整，主要亮点：
+
+- **目录层级化** — 从扁平列表到树形分类，查找更便捷
+- **设计模式全覆盖** — 7 种新设计模式文章补充，面试必备
+- **知识体系完善** — 新增操作系统、网络、JVM 调优等核心文章
+- **持续维护** — 招聘信息保持更新，确保实效性
+
+欢迎 Star 本仓库，持续关注更新！🚀
+
+---
+
+*本文由 JavaFamily 项目自动生成，内容引用自 [README.md](https://github.com/lanyinbin/JavaFamily/blob/master/README.md) 的最近提交记录。*
+    </script>
+
+    <!-- Dependencies -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/java.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/bash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/sql.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/xml.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/json.min.js"></script>
+
+    <script>
+        (function () {
+            // ---- Configure marked with highlight.js ----
+            marked.setOptions({
+                highlight: function (code, lang) {
+                    if (lang && hljs.getLanguage(lang)) {
+                        return hljs.highlight(code, { language: lang }).value;
+                    }
+                    return hljs.highlightAuto(code).value;
+                },
+                breaks: false,
+                gfm: true
+            });
+
+            // ---- Render markdown ----
+            const mdSource = document.getElementById('markdown-source').textContent;
+            const contentEl = document.getElementById('content');
+            contentEl.innerHTML = marked.parse(mdSource);
+
+            // ---- Add copy buttons to code blocks ----
+            contentEl.querySelectorAll('pre code').forEach(function (block) {
+                const btn = document.createElement('button');
+                btn.className = 'copy-btn';
+                btn.textContent = '复制';
+                btn.addEventListener('click', function () {
+                    navigator.clipboard.writeText(block.textContent).then(function () {
+                        btn.textContent = '已复制!';
+                        setTimeout(function () { btn.textContent = '复制'; }, 2000);
+                    });
+                });
+                block.parentElement.appendChild(btn);
+            });
+
+            // ---- Generate Table of Contents ----
+            var headings = contentEl.querySelectorAll('h2, h3');
+            var tocList = document.getElementById('toc-list');
+            var tocMobileList = document.getElementById('toc-list-mobile');
+            var tocItems = [];
+
+            headings.forEach(function (heading, index) {
+                var id = 'section-' + index;
+                heading.id = id;
+
+                var li = document.createElement('li');
+                var a = document.createElement('a');
+                a.href = '#' + id;
+                a.textContent = heading.textContent;
+                a.dataset.target = id;
+                if (heading.tagName === 'H3') {
+                    a.classList.add('toc-h3');
+                }
+                li.appendChild(a);
+                tocList.appendChild(li.cloneNode(true));
+                tocMobileList.appendChild(li);
+                tocItems.push({ el: heading, link: a, id: id });
+            });
+
+            // ---- Highlight active TOC item on scroll ----
+            var desktopLinks = tocList.querySelectorAll('a');
+
+            function updateActiveToc() {
+                var scrollY = window.scrollY + 120;
+                var active = null;
+
+                for (var i = tocItems.length - 1; i >= 0; i--) {
+                    if (tocItems[i].el.offsetTop <= scrollY) {
+                        active = tocItems[i].id;
+                        break;
+                    }
+                }
+
+                desktopLinks.forEach(function (link) {
+                    link.classList.toggle('active', link.dataset.target === active);
+                });
+            }
+
+            var ticking = false;
+            window.addEventListener('scroll', function () {
+                if (!ticking) {
+                    window.requestAnimationFrame(function () {
+                        updateActiveToc();
+                        ticking = false;
+                    });
+                    ticking = true;
+                }
+            });
+
+            updateActiveToc();
+
+            // ---- Mobile TOC toggle ----
+            var tocToggle = document.getElementById('toc-toggle');
+            var tocOverlay = document.getElementById('toc-overlay');
+
+            tocToggle.addEventListener('click', function () {
+                tocOverlay.classList.add('show');
+            });
+
+            tocOverlay.addEventListener('click', function (e) {
+                if (e.target === tocOverlay || e.target.tagName === 'A') {
+                    tocOverlay.classList.remove('show');
+                }
+            });
+
+            // ---- Smooth scroll for TOC links ----
+            document.querySelectorAll('.toc-list a').forEach(function (link) {
+                link.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    var targetId = this.getAttribute('href').slice(1);
+                    var target = document.getElementById(targetId);
+                    if (target) {
+                        window.scrollTo({
+                            top: target.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
